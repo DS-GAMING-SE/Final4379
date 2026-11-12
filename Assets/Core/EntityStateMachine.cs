@@ -12,18 +12,26 @@ namespace WeightlessWayfare
 {
     public class EntityStateMachine : MonoBehaviour
     {
+        [Header("Default States")]
         [SerializableType.RequiredType(typeof(EntityState), "WeightlessWayfare.EntityStates")]
         public SerializableType initialState = typeof(EntityState);
         public EntityStateConfiguration initialStateConfiguration;
+        [Space]
         [SerializableType.RequiredType(typeof(EntityState), "WeightlessWayfare.EntityStates")]
         public SerializableType mainState = typeof(EntityState);
         public EntityStateConfiguration mainStateConfiguration;
         public EntityState state { get; private set; }
         private EntityState nextState;
         private EntityStateConfiguration nextStateConfig;
+        [Header("Common Components")]
+        [AutoFillSerializedComponent]
         public Animator animator;
+        [AutoFillSerializedComponent]
         public SpriteRenderer sprite;
-        public new Rigidbody2D rigidbody2D;
+        [AutoFillSerializedComponent]
+        public new Rigidbody rigidbody;
+        [AutoFillSerializedComponent]
+        public DriftMovementController driftMovementController;
 
         private void OnEnable()
         {

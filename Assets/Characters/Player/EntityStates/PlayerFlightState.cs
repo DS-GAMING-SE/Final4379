@@ -4,17 +4,23 @@ namespace WeightlessWayfare.EntityStates.Player
 {
     public class PlayerFlightState : EntityState
     {
-        private const float SPEED = 5f;
         public override void OnEnter()
         {
             base.OnEnter();
             animator.Play("Flight");
+            driftMovementController.StartMovement(transform.right);
+            driftMovementController.onHit += EndFlightOnHit;
         }
 
-        public override void FixedUpdate()
+        private void EndFlightOnHit(Collider collider)
         {
-            base.FixedUpdate();
-            rigidbody2D.MovePosition(transform.position + (transform.right * SPEED * Time.fixedDeltaTime));
+            outer.SetNextStateToMain();
+        }
+
+        public override void OnExit()
+        {
+            driftMovementController.onHit -= EndFlightOnHit;
+            base.OnExit();
         }
     }
 }

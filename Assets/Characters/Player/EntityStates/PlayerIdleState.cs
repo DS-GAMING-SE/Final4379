@@ -13,14 +13,22 @@ namespace WeightlessWayfare.EntityStates.Player
 
         private void Swipe(Vector2 obj)
         {
-            PlayerFlightState flightState = new PlayerFlightState();
             transform.SetSpriteForward(obj, sprite);
-            outer.SetNextState(flightState);
+            if (Physics.Raycast(transform.position, obj, out var info, 1f, LayerCatalog.objectMask))
+            {
+                if (info.collider && info.collider.TryGetComponent<IPushable>(out var pushable))
+                {
+                    pushable.Push(obj);
+                    outer.SetNextState(typeof(PlayerPushState));
+                    return;
+                }
+            }
+            outer.SetNextState(typeof(PlayerFlightState));
         }
 
         public override void OnExit()
         {
-            InputHandler.instance.Swipe -= Swipe;
+            if (InputHandler.instance) InputHandler.instance.Swipe -= Swipe;
             base.OnExit();
         }
     }

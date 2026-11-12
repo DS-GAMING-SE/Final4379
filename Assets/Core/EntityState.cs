@@ -12,9 +12,12 @@ namespace WeightlessWayfare.EntityStates
         public EntityStateConfiguration config;
         public GameObject gameObject => outer.gameObject;
         public Transform transform => outer.transform;
+        #region Common Components
         public Animator animator => outer.animator;
         public SpriteRenderer sprite => outer.sprite;
-        public Rigidbody2D rigidbody2D => outer.rigidbody2D;
+        public Rigidbody rigidbody => outer.rigidbody;
+        public DriftMovementController driftMovementController => outer.driftMovementController;
+        #endregion
         public float fixedAge { get; private set; }
         public float age { get; private set; }
         public virtual void OnEnter()
