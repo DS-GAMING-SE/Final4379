@@ -19,14 +19,14 @@ public class InputHandler : MonoBehaviour
     public bool touchIdle { get { return touchVelocity.sqrMagnitude < IDLE_SPEED_SQR; } }
     public Vector2 touchLastHighVelocity { get; private set; }
     public float touchIdleTimer { get; private set; }
-    private const float IDLE_SPEED = 1f;
+    // Speed and length values are in inches
+    private const float IDLE_SPEED = 0.004f;
     private const float IDLE_SPEED_SQR = IDLE_SPEED * IDLE_SPEED;
-    private const float SWIPE_MIN_SPEED = 2.5f;
+    private const float SWIPE_MIN_SPEED = 0.012f;
     private const float SWIPE_MIN_SPEED_SQR = SWIPE_MIN_SPEED * SWIPE_MIN_SPEED;
-    private const float SWIPE_MIN_LENGTH = 6f;
+    private const float SWIPE_MIN_LENGTH = 0.45f;
     private const float SWIPE_MIN_LENGTH_SQR = SWIPE_MIN_LENGTH * SWIPE_MIN_LENGTH;
     private const float IDLE_BUFFER_DURATION = 0.35f;
-    // ADJUST TO USE SCREEN.DPI INSTEAD OF PIXELS which it's currently using
     private void Awake()
     {
         inputSystemActions = new InputSystem_Actions();
@@ -45,6 +45,7 @@ public class InputHandler : MonoBehaviour
         touchStartPosition = touchCurrentPosition;
         touchLastIdlePosition = touchCurrentPosition;
         touchIdleTimer = 0f;
+        touchLastHighVelocity = Vector2.zero;
         TouchStarted?.Invoke(touchStartPosition);
         Debug.Log("Touch" + touchStartPosition);
     }
@@ -54,11 +55,12 @@ public class InputHandler : MonoBehaviour
         TouchEnded?.Invoke(touchCurrentPosition);
         Debug.Log("Release " + touchCurrentPosition);
         if (touchLastHighVelocity.sqrMagnitude >= SWIPE_MIN_SPEED_SQR && touchIdleTimer < IDLE_BUFFER_DURATION && 
-            Vector3.SqrMagnitude(touchLastIdlePosition - touchCurrentPosition) >= SWIPE_MIN_LENGTH_SQR)
+            Vector3.SqrMagnitude(touchLastIdlePosition - touchCurrentPosition) / Screen.dpi >= SWIPE_MIN_LENGTH_SQR)
         {
             Swipe?.Invoke(touchCurrentPosition - touchLastIdlePosition);
             Debug.Log("Swipe Successful");
         }
+        Debug.Log("Length " + Vector3.Magnitude(touchLastIdlePosition - touchCurrentPosition) / Screen.dpi);
         Debug.Log("Last High Velocity " + touchLastHighVelocity.sqrMagnitude);
         touchStartPosition = Vector3.zero;
         touchLastIdlePosition = Vector3.zero;
@@ -71,7 +73,7 @@ public class InputHandler : MonoBehaviour
             touchVelocity = touchCurrentPosition;
             touchCurrentPosition = inputSystemActions.All.TouchPoint.ReadValue<Vector2>();
             touchVelocity -= touchCurrentPosition;
-            touchVelocity *= (1 - Time.deltaTime);
+            touchVelocity = (touchVelocity * (1 - Time.deltaTime)) / Screen.dpi;
             if (touchIdle)
             {
                 touchLastIdlePosition = touchCurrentPosition;

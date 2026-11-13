@@ -18,7 +18,7 @@ namespace WeightlessWayfare.EntityStates.Player
             {
                 if (info.collider && info.collider.TryGetComponent<IPushable>(out var pushable))
                 {
-                    pushable.Push(obj);
+                    pushable.Push(obj.normalized);
                     outer.SetNextState(typeof(PlayerPushState));
                     return;
                 }

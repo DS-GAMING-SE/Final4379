@@ -19,8 +19,6 @@ namespace WeightlessWayfare
         public bool moving;
         private bool setMovingNextFrame;
 
-        private List<Collider> recentHitColliders = new List<Collider>();
-
         public Action<Collider> onHit;
         public void StartMovement(Vector2 direction)
         {
@@ -42,11 +40,10 @@ namespace WeightlessWayfare
         }
         private void OnCollisionStay(Collision collision)
         {
-            if (moving && collision.impulse.magnitude > (rigidbody.mass * speed) * 0.1f && collision.collider && !recentHitColliders.Contains(collision.collider))
+            if (moving && collision.impulse.magnitude > (rigidbody.mass * speed) * 0.1f && collision.collider)
             {
                 Debug.Log(collision.impulse);
                 moving = false;
-                recentHitColliders.Add(collision.collider);
                 Debug.Log("Hit " + collision.gameObject.name);
                 if (collision.rigidbody) collision.rigidbody.linearVelocity = Vector3.zero;
                 if (pushOnImpact && collision.collider.TryGetComponent<IPushable>(out var push))
@@ -57,10 +54,6 @@ namespace WeightlessWayfare
                 rigidbody.linearVelocity = Vector3.zero;
                 onHit?.Invoke(collision.collider);
             }
-        }
-        private void OnCollisionExit(Collision collision)
-        {
-            if (collision.collider) recentHitColliders.Remove(collision.collider);
         }
 
         private void OnValidate()
