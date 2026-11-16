@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8057976617934313045}
   - component: {fileID: 3680930920815067121}
   - component: {fileID: 3745166473214990774}
+  - component: {fileID: 613684956051923592}
   m_Layer: 7
   m_Name: PressedPart
   m_TagString: Untagged
@@ -132,12 +133,27 @@ MonoBehaviour:
   OnUnpressed:
     m_PersistentCalls:
       m_Calls: []
+  PressChanged:
+    m_PersistentCalls:
+      m_Calls: []
   meshRenderer: {fileID: 8057976617934313045}
   light: {fileID: 583102296778087279}
   offMaterial: {fileID: 2100000, guid: 508d3422ac0763144ba1fa1b646699c0, type: 2}
   offColor: {r: 0.8941177, g: 0.23137257, b: 0.26666668, a: 0}
   onMaterial: {fileID: 2100000, guid: a778326d398c40641976ff464cc04079, type: 2}
   onColor: {r: 0.38823533, g: 0.7803922, b: 0.3019608, a: 0}
+--- !u!114 &613684956051923592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 962049636628360516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d44deafdfa078164c8884153a42d8796, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.SwipeTarget
 --- !u!1 &4236479551027626684
 GameObject:
   m_ObjectHideFlags: 0

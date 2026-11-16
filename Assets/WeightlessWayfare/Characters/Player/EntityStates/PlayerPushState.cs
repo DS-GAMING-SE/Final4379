@@ -8,7 +8,7 @@ namespace WeightlessWayfare.EntityStates.Player
         public override void OnEnter()
         {
             base.OnEnter();
-            animator.Play("Flight");
+            animator.Play("Push");
         }
         public override void FixedUpdate()
         {

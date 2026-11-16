@@ -12,13 +12,14 @@ namespace WeightlessWayfare
         private bool toggle;
         public UnityEvent OnPressed;
         public UnityEvent OnUnpressed;
+        public UnityEvent<bool> PressChanged;
         [NonSerialized]
         public bool pressed;
         [Header("Visuals")]
         [SerializeField, AutoFillSerializedComponent]
         private MeshRenderer meshRenderer;
         [SerializeField]
-        private Light light;
+        private new Light light;
         [SerializeField]
         private Material offMaterial;
         [SerializeField]
@@ -42,6 +43,8 @@ namespace WeightlessWayfare
         }
         public void SetPressed(bool pressed)
         {
+            if (pressed == this.pressed) return;
+
             this.pressed = pressed;
             if (pressed)
             {
@@ -55,6 +58,7 @@ namespace WeightlessWayfare
                 light.color= offColor;
                 OnUnpressed?.Invoke();
             }
+            PressChanged?.Invoke(pressed);
         }
     }
 }

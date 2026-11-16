@@ -1,3 +1,4 @@
+using DSGameUtils;
 using UnityEngine;
 
 namespace WeightlessWayfare.EntityStates.Player
@@ -13,7 +14,8 @@ namespace WeightlessWayfare.EntityStates.Player
 
         private void Swipe(Vector2 obj)
         {
-            transform.SetSpriteForward(obj, sprite);
+            obj = AdjustSwipe(obj);
+            SpriteUtils.SetSpriteForward(transform, obj.normalized, sprite);
             if (Physics.Raycast(transform.position, obj, out var info, 1f, LayerCatalog.objectMask))
             {
                 if (info.collider && info.collider.TryGetComponent<IPushable>(out var pushable))
@@ -24,6 +26,17 @@ namespace WeightlessWayfare.EntityStates.Player
                 }
             }
             outer.SetNextState(typeof(PlayerFlightState));
+        }
+        private Vector2 AdjustSwipe(Vector2 orig)
+        {
+            foreach (var target in InstanceTracker.GetList<SwipeTarget>())
+            {
+                if (target.TryAdjustSwipe(transform.position, orig, out var adjustedSwipe))
+                {
+                    return adjustedSwipe;
+                }
+            }
+            return orig;
         }
 
         public override void OnExit()
