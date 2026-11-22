@@ -15,6 +15,16 @@ namespace WeightlessWayfare
         [SerializeField]
         private float _softRadius = 2f;
         private float sqrSoftRadius;
+        [SerializeField, Range(0f, 360f)]
+        private float direction = 0;
+        [SerializeField, Range(0f, 360f)]
+        private float fov = 360;
+
+        private void Start()
+        {
+            sqrRadius = _radius * radius;
+            sqrSoftRadius = _softRadius * softRadius;
+        }
         private void OnEnable()
         {
             InstanceTracker.Add(this);
@@ -32,6 +42,15 @@ namespace WeightlessWayfare
                 Gizmos.color = Color.yellow;
                 Gizmos.DrawWireSphere(transform.position, softRadius + radius);
             }
+            if (fov < 360)
+            {
+                Gizmos.color = Color.red;
+                Gizmos.DrawLine(transform.position, transform.position + (Quaternion.AngleAxis(direction + (fov / 2), Vector3.forward) * Vector2.right) * (radius + softRadius));
+                Gizmos.color = Color.green;
+                Gizmos.DrawLine(transform.position, transform.position + (Quaternion.AngleAxis(direction, Vector3.forward) * Vector2.right) * (radius + softRadius));
+                Gizmos.color = Color.red;
+                Gizmos.DrawLine(transform.position, transform.position + (Quaternion.AngleAxis(direction - (fov / 2), Vector3.forward) * Vector2.right) * (radius + softRadius));
+            }
         }
         public bool TryAdjustSwipe(Vector3 origin, Vector2 swipe, out Vector2 adjustedSwipe)
         {
@@ -40,14 +59,18 @@ namespace WeightlessWayfare
             float sqrDistance = (transform.position - origin).sqrMagnitude;
             if (sqrDistance < sqrSoftRadius + sqrRadius)
             {
-                if (sqrSoftRadius > 0 && sqrDistance > sqrSoftRadius)
+                Debug.Log(Vector3.Angle((transform.position - origin).normalized, Quaternion.AngleAxis(direction, Vector3.back) * Vector2.right));
+                if (Vector3.Angle((transform.position - origin).normalized, Quaternion.AngleAxis(direction, Vector3.back) * Vector2.right) < fov / 2)
                 {
-                    swipeDot = Mathf.Lerp(minDot, 1f, (sqrDistance - sqrRadius) / sqrSoftRadius);
-                }
-                if (Vector3.Dot(swipe.normalized, (transform.position - origin).normalized) > swipeDot)
-                {
-                    adjustedSwipe = (transform.position - origin).normalized * swipe.magnitude;
-                    return true;
+                    if (sqrSoftRadius > 0 && sqrDistance > sqrSoftRadius)
+                    {
+                        swipeDot = Mathf.Lerp(minDot, 1f, (sqrDistance - sqrRadius) / sqrSoftRadius);
+                    }
+                    if (Vector3.Dot(swipe.normalized, (transform.position - origin).normalized) > swipeDot)
+                    {
+                        adjustedSwipe = (transform.position - origin).normalized * swipe.magnitude;
+                        return true;
+                    }
                 }
             }
             return false;

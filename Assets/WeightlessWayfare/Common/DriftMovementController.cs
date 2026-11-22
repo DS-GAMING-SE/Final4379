@@ -2,6 +2,7 @@ using UnityEngine;
 using DSGameUtils;
 using System;
 using System.Collections.Generic;
+using System.Collections;
 
 namespace WeightlessWayfare
 {
@@ -17,30 +18,26 @@ namespace WeightlessWayfare
         public Vector2 direction;
         [HideInInspector]
         public bool moving;
-        private bool setMovingNextFrame;
 
         public Action<Collider> onHit;
         public void StartMovement(Vector2 direction)
         {
-            setMovingNextFrame = true;
             this.direction = direction.normalized;
             rigidbody.linearVelocity = (speed * direction).ToVector3XY();
+            StartCoroutine(SetMovingNextFrame());
         }
         private void FixedUpdate()
         {
             if (moving) rigidbody.linearVelocity = (speed * direction).ToVector3XY();
         }
-        private void LateUpdate()
+        private IEnumerator SetMovingNextFrame()
         {
-            if (setMovingNextFrame)
-            {
-                setMovingNextFrame = false;
-                moving = true;
-            }
+            yield return new WaitForEndOfFrame();
+            moving = true;
         }
         private void OnCollisionStay(Collision collision)
         {
-            if (moving && collision.impulse.magnitude > (rigidbody.mass * speed) * 0.1f && collision.collider)
+            if (moving && collision.impulse.magnitude > 0f && collision.collider)
             {
                 Debug.Log(collision.impulse);
                 moving = false;

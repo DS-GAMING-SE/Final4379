@@ -16,7 +16,7 @@ namespace WeightlessWayfare.EntityStates.Player
         {
             obj = AdjustSwipe(obj);
             SpriteUtils.SetSpriteForward(transform, obj.normalized, sprite);
-            if (Physics.Raycast(transform.position, obj, out var info, 1f, LayerCatalog.objectMask))
+            if (Physics.SphereCast(transform.position, 0.1f, obj, out var info, 1f, LayerCatalog.objectMask))
             {
                 if (info.collider && info.collider.TryGetComponent<IPushable>(out var pushable))
                 {

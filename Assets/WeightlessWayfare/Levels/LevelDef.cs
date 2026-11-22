@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -18,8 +19,25 @@ namespace WeightlessWayfare
         public bool isInScene { get { return SceneManager.GetActiveScene().name == sceneName; } }
 
         public const string saveStarsKeyFormat = "{0}Stars";
-        public int stars { get { return PlayerPrefs.GetInt(string.Format(saveStarsKeyFormat, sceneName)); }
-            set { PlayerPrefs.SetInt(string.Format(saveStarsKeyFormat, sceneName), value); } }
+        public int stars 
+        { 
+            get 
+            { 
+                return SaveManager.instance.activeSaveData.levelToStars.GetValueOrDefault(string.Format(saveStarsKeyFormat, cachedName)); 
+            }
+            set 
+            {
+                string key = string.Format(saveStarsKeyFormat, cachedName);
+                if (SaveManager.instance.activeSaveData.levelToStars.ContainsKey(key))
+                {
+                    SaveManager.instance.activeSaveData.levelToStars[key] = value;
+                }
+                else
+                {
+                    SaveManager.instance.activeSaveData.levelToStars.Add(key, value);
+                } 
+            } 
+        }
 
         public void LoadScene()
         {
@@ -34,14 +52,17 @@ namespace WeightlessWayfare
             return Selection.activeObject is SceneAsset;
         }
         [MenuItem("Assets/Create/LevelDef/From Scene")]
-        static void CreateFromEntityState()
+        private static void CreateFromScene()
         {
             LevelDef newObject = CreateInstance<LevelDef>();
             string selectedObjectPath = AssetDatabase.GetAssetPath(Selection.activeObject);
-            string path = AssetDatabase.GenerateUniqueAssetPath("lvl" + selectedObjectPath.Substring(0, selectedObjectPath.LastIndexOf(".")) + ".asset");
+            string name = $"lvl{Selection.activeObject.name.Substring(0, Selection.activeObject.name.LastIndexOf("."))}";
+            string path = AssetDatabase.GenerateUniqueAssetPath(selectedObjectPath.Substring(0, selectedObjectPath.LastIndexOf(Selection.activeObject.name)) + name + ".asset");
 
             SceneAsset scene = (SceneAsset)Selection.activeObject;
             newObject.sceneAsset = scene;
+            newObject.cachedName = name;
+            newObject.sceneName = scene.name;
 
             AssetDatabase.CreateAsset(newObject, path);
             AssetDatabase.SaveAssets();
