@@ -6,9 +6,11 @@ namespace WeightlessWayfare
     public class AspectRatioController : MonoBehaviour
     {
         [SerializeField]
-        private float targetAspectRatio = 0.7f;
+        private float targetAspectRatio = 0.6666f;
         [SerializeField, AutoFillSerializedComponent]
         private Camera cam;
+        [SerializeField]
+        private bool lockToBottom = true;
 
         private void Awake()
         {
@@ -31,6 +33,10 @@ namespace WeightlessWayfare
             {
                 float inset = 1f - (currentAspectRatio / targetAspectRatio);
                 cam.rect = new Rect(0f, inset / 2f, 1f, 1f - inset);
+            }
+            if (lockToBottom)
+            {
+                cam.rect = new Rect(cam.rect.x, 0f, cam.rect.width, cam.rect.height);
             }
         }
     }

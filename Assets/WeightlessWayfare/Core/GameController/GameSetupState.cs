@@ -1,19 +1,20 @@
 using UnityEngine;
+using WeightlessWayfare.EntityStates;
 
-namespace WeightlessWayfare
+namespace WeightlessWayfare.EntityStates.GameController
 {
-    public class GameSetupState : MonoBehaviour
+    public class GameSetupState : EntityState
     {
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+        public override void OnEnter()
         {
-        
+            base.OnEnter();
+            Debug.Log("STATE: Game Setup");
         }
 
-        // Update is called once per frame
-        void Update()
+        public override void FixedUpdate()
         {
-        
+            base.FixedUpdate();
+            outer.SetNextState(new GamePlayState());
         }
     }
 }

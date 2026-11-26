@@ -1,14 +1,23 @@
 using DSGameUtils;
 using UnityEngine;
 using UnityEngine.Events;
+using WeightlessWayfare.EntityStates;
 
 namespace WeightlessWayfare
 {
-    public class LevelController : MonoBehaviour
+    public class GameController : MonoBehaviour
     {
-        public static LevelController instance;
+        public static GameController instance;
         public LevelDef levelDef;
-
+        [Header("State Machine")]
+        [SerializeField]
+        private EntityStateMachine stateMachine;
+        [SerializeField, SerializableType.RequiredType(typeof(EntityState), "WeightlessWayfare.EntityStates.GameController")]
+        private SerializableType winState;
+        [Space]
+        [SerializeField, SerializableType.RequiredType(typeof(EntityState), "WeightlessWayfare.EntityStates.GameController")]
+        private SerializableType loseState;
+        [Header("Events")]
         public UnityEvent onWin;
         public UnityEvent onLose;
 
@@ -24,11 +33,11 @@ namespace WeightlessWayfare
 
         public void Win()
         {
-
+            stateMachine.SetNextState(winState);
         }
         public void Lose()
         {
-
+            stateMachine.SetNextState(loseState);
         }
     }
 }

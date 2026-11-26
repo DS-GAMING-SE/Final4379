@@ -6,9 +6,9 @@ namespace WeightlessWayfare
     {
         private void OnTriggerEnter(Collider other)
         {
-            if (LevelController.instance)
+            if (GameController.instance)
             {
-                LevelController.instance.Win();
+                GameController.instance.Win();
             }
         }
     }

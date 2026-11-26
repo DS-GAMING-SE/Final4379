@@ -343,6 +343,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 110646475}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &112828614 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8988982812223405736, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+  m_PrefabInstance: {fileID: 1973343238}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 315628d4c0a6c9f4e899d9e2c9aa5e1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.LevelController
 --- !u!1 &165486056
 GameObject:
   m_ObjectHideFlags: 0
@@ -353,6 +364,7 @@ GameObject:
   m_Component:
   - component: {fileID: 165486058}
   - component: {fileID: 165486057}
+  - component: {fileID: 165486059}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -391,13 +403,27 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 165486056}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1670619075}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &165486059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165486056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e76da4a57d05c14db1d39d26ee6d7fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.GameHUDController
+  gameController: {fileID: 112828614}
+  exitSceneName: LevelSelect
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -456,16 +482,16 @@ Camera:
     x: 0
     y: 0
     width: 1
-    height: 1
+    height: 0.84
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 79
   orthographic: 1
   orthographic size: 6.4
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 215
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -554,6 +580,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.AspectRatioController
   targetAspectRatio: 0.6666
   cam: {fileID: 330585545}
+  lockToBottom: 0
 --- !u!1 &342415694
 GameObject:
   m_ObjectHideFlags: 0
@@ -1506,7 +1533,7 @@ Camera:
   m_Depth: -100
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 32
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -1530,7 +1557,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 165486058}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1962983173 stripped
@@ -1544,6 +1572,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb3eea6bc144fc946aa74d3f36001ead, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.Door
+--- !u!1001 &1973343238
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1032747425571051239, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_Name
+      value: GameController
+      objectReference: {fileID: 0}
+    - target: {fileID: 3947118411014386607, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3947118411014386607, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3947118411014386607, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3947118411014386607, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3947118411014386607, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3947118411014386607, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3947118411014386607, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3947118411014386607, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3947118411014386607, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3947118411014386607, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
 --- !u!1 &2006897841
 GameObject:
   m_ObjectHideFlags: 0
@@ -1758,7 +1843,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3591856163742628439, guid: 28ceaa0a28d7ac24e8a09cf780241fd2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.65
+      value: 3.19
       objectReference: {fileID: 0}
     - target: {fileID: 3591856163742628439, guid: 28ceaa0a28d7ac24e8a09cf780241fd2, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1984,9 +2069,9 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 2006897842}
   - {fileID: 1670619075}
-  - {fileID: 165486058}
   - {fileID: 342415696}
   - {fileID: 532205513}
+  - {fileID: 1973343238}
   - {fileID: 1031840784}
   - {fileID: 6593436684963607684}
   - {fileID: 1399880944}

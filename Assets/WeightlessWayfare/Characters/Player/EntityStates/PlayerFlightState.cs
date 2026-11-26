@@ -16,6 +16,11 @@ namespace WeightlessWayfare.EntityStates.Player
         {
             outer.SetNextStateToMain();
         }
+        public override void FixedUpdate()
+        {
+            base.FixedUpdate();
+            transform.right = driftMovementController.direction;
+        }
 
         public override void OnExit()
         {

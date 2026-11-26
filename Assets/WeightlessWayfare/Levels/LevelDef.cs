@@ -56,8 +56,8 @@ namespace WeightlessWayfare
         {
             LevelDef newObject = CreateInstance<LevelDef>();
             string selectedObjectPath = AssetDatabase.GetAssetPath(Selection.activeObject);
-            string name = $"lvl{Selection.activeObject.name.Substring(0, Selection.activeObject.name.LastIndexOf("."))}";
-            string path = AssetDatabase.GenerateUniqueAssetPath(selectedObjectPath.Substring(0, selectedObjectPath.LastIndexOf(Selection.activeObject.name)) + name + ".asset");
+            string name = $"lvl{Selection.activeObject.name}";
+            string path = AssetDatabase.GenerateUniqueAssetPath(selectedObjectPath.Substring(0, selectedObjectPath.LastIndexOf(Selection.activeObject.name)) + name +".asset");
 
             SceneAsset scene = (SceneAsset)Selection.activeObject;
             newObject.sceneAsset = scene;

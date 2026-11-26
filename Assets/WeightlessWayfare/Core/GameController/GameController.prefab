@@ -46,6 +46,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.LevelController
   levelDef: {fileID: 0}
+  stateMachine: {fileID: 7387007192865497646}
+  winState:
+    _typeName: WeightlessWayfare.EntityStates.GameController.WinState, Assembly-CSharp,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+  loseState:
+    _typeName: WeightlessWayfare.EntityStates.GameController.LoseState, Assembly-CSharp,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   onWin:
     m_PersistentCalls:
       m_Calls: []
@@ -65,8 +72,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.EntityStateMachine
   initialState:
-    _typeName: WeightlessWayfare.EntityStates.EntityState, Assembly-CSharp, Version=0.0.0.0,
-      Culture=neutral, PublicKeyToken=null
+    _typeName: WeightlessWayfare.EntityStates.GameController.GameSetupState, Assembly-CSharp,
+      Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
   initialStateConfiguration: {fileID: 0}
   mainState:
     _typeName: WeightlessWayfare.EntityStates.EntityState, Assembly-CSharp, Version=0.0.0.0,

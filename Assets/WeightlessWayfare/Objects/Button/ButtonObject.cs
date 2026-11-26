@@ -5,7 +5,7 @@ using UnityEngine.Events;
 
 namespace WeightlessWayfare
 {
-    public class Button : MonoBehaviour, IPushable
+    public class ButtonObject : MonoBehaviour, IPushable
     {
         [Header("Functionality")]
         [SerializeField]
