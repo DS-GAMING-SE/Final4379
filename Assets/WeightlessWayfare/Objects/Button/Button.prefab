@@ -139,8 +139,12 @@ MonoBehaviour:
   light: {fileID: 583102296778087279}
   offMaterial: {fileID: 2100000, guid: 508d3422ac0763144ba1fa1b646699c0, type: 2}
   offColor: {r: 0.8941177, g: 0.23137257, b: 0.26666668, a: 0}
+  soundOnUnpressed: {fileID: 8300000, guid: 374ca0ecdb3e855449b0722fcb005288, type: 3}
+  soundOnUnpressedVolume: 1
   onMaterial: {fileID: 2100000, guid: a778326d398c40641976ff464cc04079, type: 2}
   onColor: {r: 0.38823533, g: 0.7803922, b: 0.3019608, a: 0}
+  soundOnPressed: {fileID: 8300000, guid: 14874528df8335942804200642b8f90e, type: 3}
+  soundOnPressedVolume: 1
 --- !u!1 &4236479551027626684
 GameObject:
   m_ObjectHideFlags: 0

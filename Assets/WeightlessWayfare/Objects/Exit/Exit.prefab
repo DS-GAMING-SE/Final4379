@@ -158,6 +158,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ea5ea49b8a02054a92a8d61dae1fd79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.WinOnOverlap
+  sound: {fileID: 8300000, guid: 2ae08b456f1df4b4e8ce33317a577f83, type: 3}
+  soundVolume: 2
 --- !u!1 &8606466769396663296
 GameObject:
   m_ObjectHideFlags: 0

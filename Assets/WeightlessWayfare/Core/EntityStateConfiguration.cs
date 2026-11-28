@@ -16,7 +16,7 @@ namespace WeightlessWayfare.EntityStates
     [CreateAssetMenu(fileName = "EntityStateConfiguration", menuName = "EntityStateConfiguration")]
     public class EntityStateConfiguration : ScriptableObject
     {
-        [SerializableType.RequiredType(typeof(EntityState), "CuttingEdge.EntityStates")]
+        [SerializableType.RequiredType(typeof(EntityState), "WeightlessWayfare.EntityStates")]
         public SerializableType stateType;
 #if UNITY_EDITOR
         public MonoScript source;

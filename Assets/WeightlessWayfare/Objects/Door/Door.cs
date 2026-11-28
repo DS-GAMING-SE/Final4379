@@ -12,15 +12,26 @@ namespace WeightlessWayfare
         [SerializeField]
         private MeshRenderer[] lightRenderers;
         [SerializeField]
+        private Light[] lights;
+        [Space]
+        [SerializeField]
         private Material lightOffMaterial;
         [SerializeField]
         private Material lightOnMaterial;
-        [SerializeField]
-        private Light[] lights;
+        [Space]
         [SerializeField]
         private Color lightOffColor;
         [SerializeField]
         private Color lightOnColor;
+        [Space]
+        [SerializeField]
+        private AudioClip soundOnOpened;
+        [SerializeField]
+        private float soundOnOpenedVolume = 1f;
+        [SerializeField]
+        private AudioClip soundOnClosed;
+        [SerializeField]
+        private float soundOnClosedVolume = 1f;
 
         public void SetDoorOpened(bool newOpen)
         {
@@ -28,6 +39,14 @@ namespace WeightlessWayfare
 
             open = newOpen;
             door.SetActive(!open);
+            if (open)
+            {
+                if (soundOnOpened) SoundEffectManager.PlaySound(soundOnOpened, soundOnOpenedVolume);
+            }
+            else
+            {
+                if (soundOnClosed) SoundEffectManager.PlaySound(soundOnClosed, soundOnClosedVolume);
+            }
             foreach (var renderer in lightRenderers)
             {
                 renderer.sharedMaterial = open ? lightOnMaterial : lightOffMaterial;

@@ -51,11 +51,11 @@ MonoBehaviour:
   initialState:
     _typeName: WeightlessWayfare.EntityStates.Player.PlayerIdleState, Assembly-CSharp,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-  initialStateConfiguration: {fileID: 0}
+  initialStateConfiguration: {fileID: 11400000, guid: ac8a1763db344d14f87596fdbca576ef, type: 2}
   mainState:
     _typeName: WeightlessWayfare.EntityStates.Player.PlayerIdleState, Assembly-CSharp,
       Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
-  mainStateConfiguration: {fileID: 0}
+  mainStateConfiguration: {fileID: 11400000, guid: ac8a1763db344d14f87596fdbca576ef, type: 2}
   animator: {fileID: 1277170087329460832}
   sprite: {fileID: 2147048030224237500}
   rigidbody: {fileID: 6273911341137799698}
@@ -121,6 +121,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.DriftMovementController
   rigidbody: {fileID: 6273911341137799698}
+  soundOnImpact: {fileID: 8300000, guid: a91a3d1e8631bc94a986f1c4a788b379, type: 3}
+  soundOnImpactVolume: 1
   pushOnImpact: 0
   speed: 5
   direction: {x: 0, y: 0}

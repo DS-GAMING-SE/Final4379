@@ -25,9 +25,18 @@ namespace WeightlessWayfare
         [SerializeField]
         private Color offColor;
         [SerializeField]
+        private AudioClip soundOnUnpressed;
+        [SerializeField]
+        private float soundOnUnpressedVolume = 1f;
+        [Space]
+        [SerializeField]
         private Material onMaterial;
         [SerializeField]
         private Color onColor;
+        [SerializeField]
+        private AudioClip soundOnPressed;
+        [SerializeField]
+        private float soundOnPressedVolume = 1f;
 
         private void Start()
         {
@@ -50,12 +59,14 @@ namespace WeightlessWayfare
             {
                 meshRenderer.sharedMaterial = onMaterial;
                 light.color = onColor;
+                if (soundOnPressed) SoundEffectManager.PlaySound(soundOnPressed, soundOnPressedVolume);
                 OnPressed?.Invoke();
             }
             else
             {
                 meshRenderer.sharedMaterial = offMaterial;
                 light.color= offColor;
+                if (soundOnUnpressed) SoundEffectManager.PlaySound(soundOnUnpressed, soundOnUnpressedVolume);
                 OnUnpressed?.Invoke();
             }
             PressChanged?.Invoke(pressed);

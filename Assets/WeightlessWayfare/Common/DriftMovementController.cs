@@ -10,8 +10,13 @@ namespace WeightlessWayfare
     {
         [AutoFillSerializedComponent]
         public new Rigidbody rigidbody;
-
+        [Space]
+        [SerializeField]
+        public AudioClip soundOnImpact;
+        [SerializeField]
+        public float soundOnImpactVolume = 1f;
         public bool pushOnImpact;
+        [Space]
         public float speed;
 
         [HideInInspector]
@@ -49,6 +54,7 @@ namespace WeightlessWayfare
                     Debug.Log("Push " + collision.gameObject.name);
                 }
                 rigidbody.linearVelocity = Vector3.zero;
+                if (soundOnImpact) SoundEffectManager.PlaySound(soundOnImpact, soundOnImpactVolume);
                 onHit?.Invoke(collision.collider);
             }
         }

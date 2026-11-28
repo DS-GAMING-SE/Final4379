@@ -155,6 +155,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.DriftMovementController
   rigidbody: {fileID: 5664128980553661995}
+  soundOnImpact: {fileID: 8300000, guid: 4d51e9769ef5ebb47b0d8b2444ce4413, type: 3}
+  soundOnImpactVolume: 1
   pushOnImpact: 1
   speed: 2
   direction: {x: 0, y: 0}

@@ -5,6 +5,8 @@ namespace WeightlessWayfare.EntityStates.Player
 {
     public class PlayerIdleState : EntityState
     {
+        [ConfigSerializeField]
+        public AudioClip flightAudio { get { return (AudioClip)config.serializedObjects[0]; } }
         public override void OnEnter()
         {
             base.OnEnter();
@@ -16,6 +18,7 @@ namespace WeightlessWayfare.EntityStates.Player
         {
             obj = AdjustSwipe(obj);
             SpriteUtils.SetSpriteForward(transform, obj.normalized, sprite);
+            if (flightAudio) SoundEffectManager.PlaySound(flightAudio, 0.6f);
             if (Physics.SphereCast(transform.position, 0.1f, obj, out var info, 1f, LayerCatalog.objectMask))
             {
                 if (info.collider && info.collider.TryGetComponent<IPushable>(out var pushable))

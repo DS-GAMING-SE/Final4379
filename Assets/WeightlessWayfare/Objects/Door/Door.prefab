@@ -165,13 +165,17 @@ MonoBehaviour:
   lightRenderers:
   - {fileID: 3119014449817763886}
   - {fileID: 6481365725264766984}
-  lightOffMaterial: {fileID: 2100000, guid: 5f7a03bd00294124086d64dbc00bfb21, type: 2}
-  lightOnMaterial: {fileID: 2100000, guid: a7f1ae929e5672e4f8b6e07eb046bd44, type: 2}
   lights:
   - {fileID: 8622885110541171748}
   - {fileID: 164212912826225785}
+  lightOffMaterial: {fileID: 2100000, guid: 5f7a03bd00294124086d64dbc00bfb21, type: 2}
+  lightOnMaterial: {fileID: 2100000, guid: a7f1ae929e5672e4f8b6e07eb046bd44, type: 2}
   lightOffColor: {r: 0.89411765, g: 0.23137255, b: 0.26666668, a: 0}
   lightOnColor: {r: 0.3882353, g: 0.78039217, b: 0.3019608, a: 0}
+  soundOnOpened: {fileID: 8300000, guid: a847948c896e32748aecc616d048c87b, type: 3}
+  soundOnOpenedVolume: 1
+  soundOnClosed: {fileID: 8300000, guid: d1d1169559d4f5448a9626d17be3bf34, type: 3}
+  soundOnClosedVolume: 1
 --- !u!1 &2104153209817741472
 GameObject:
   m_ObjectHideFlags: 0
