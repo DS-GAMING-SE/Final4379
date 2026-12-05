@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3947118411014386607}
   - component: {fileID: 8988982812223405736}
   - component: {fileID: 7387007192865497646}
+  - component: {fileID: 7200981915054181851}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -59,6 +60,9 @@ MonoBehaviour:
   onLose:
     m_PersistentCalls:
       m_Calls: []
+  onPlayerAction:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &7387007192865497646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83,3 +87,19 @@ MonoBehaviour:
   sprite: {fileID: 0}
   rigidbody: {fileID: 0}
   driftMovementController: {fileID: 0}
+--- !u!114 &7200981915054181851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032747425571051239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0d3a50d0ba34314aa6d5f59dc8b6c53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayMusicOnStart
+  music: {fileID: 8300000, guid: 8dd29e721fa61af43879ebaa9e132ac4, type: 3}
+  fadeTime: 1
+  stopMusicOnDestroy: 0
+  stopFadeTime: 1

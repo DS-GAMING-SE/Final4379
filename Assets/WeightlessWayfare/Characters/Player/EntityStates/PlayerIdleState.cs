@@ -19,6 +19,7 @@ namespace WeightlessWayfare.EntityStates.Player
             obj = AdjustSwipe(obj);
             SpriteUtils.SetSpriteForward(transform, obj.normalized, sprite);
             if (flightAudio) SoundEffectManager.PlaySound(flightAudio, 0.6f);
+            if (WeightlessWayfare.GameController.instance) WeightlessWayfare.GameController.instance.PlayerAction();
             if (Physics.SphereCast(transform.position, 0.1f, obj, out var info, 1f, LayerCatalog.objectMask))
             {
                 if (info.collider && info.collider.TryGetComponent<IPushable>(out var pushable))

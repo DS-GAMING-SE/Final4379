@@ -1,4 +1,5 @@
 using DSGameUtils;
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 using WeightlessWayfare.EntityStates;
@@ -20,6 +21,9 @@ namespace WeightlessWayfare
         [Header("Events")]
         public UnityEvent onWin;
         public UnityEvent onLose;
+        [NonSerialized]
+        public int playerActionCount;
+        public UnityEvent<int> onPlayerAction;
 
         private void OnEnable()
         {
@@ -33,11 +37,30 @@ namespace WeightlessWayfare
 
         public void Win()
         {
+            if (levelDef)
+            {
+                if (playerActionCount < levelDef.threeStarMaxActions)
+                {
+                    levelDef.stars = Math.Max(levelDef.stars, 3);
+                }
+                else if (playerActionCount < levelDef.twoStarMaxActions)
+                {
+                    levelDef.stars = Math.Max(levelDef.stars, 2);
+                }
+                else
+                {
+                    levelDef.stars = Math.Max(levelDef.stars, 1);
+                }
+            }
             stateMachine.SetNextState(winState);
         }
         public void Lose()
         {
             stateMachine.SetNextState(loseState);
+        }
+        public void PlayerAction()
+        {
+            onPlayerAction?.Invoke(playerActionCount++);
         }
     }
 }

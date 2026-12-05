@@ -38,6 +38,8 @@ namespace WeightlessWayfare
                 } 
             } 
         }
+        public int threeStarMaxActions;
+        public int twoStarMaxActions;
 
         public void LoadScene()
         {
