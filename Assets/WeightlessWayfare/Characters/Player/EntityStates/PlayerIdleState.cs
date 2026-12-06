@@ -7,6 +7,8 @@ namespace WeightlessWayfare.EntityStates.Player
     {
         [ConfigSerializeField]
         public AudioClip flightAudio { get { return (AudioClip)config.serializedObjects[0]; } }
+        [ConfigSerializeField]
+        public GameObject flightEffectPrefab { get { return (GameObject)config.serializedObjects[1]; } }
         public override void OnEnter()
         {
             base.OnEnter();
@@ -20,6 +22,7 @@ namespace WeightlessWayfare.EntityStates.Player
             SpriteUtils.SetSpriteForward(transform, obj.normalized, sprite);
             if (flightAudio) SoundEffectManager.PlaySound(flightAudio, 0.6f);
             if (WeightlessWayfare.GameController.instance) WeightlessWayfare.GameController.instance.PlayerAction();
+            if (flightEffectPrefab) EffectManager.SimpleEffect(flightEffectPrefab, gameObject.transform.position, Quaternion.LookRotation(-obj.normalized));
             if (Physics.SphereCast(transform.position, 0.1f, obj, out var info, 1f, LayerCatalog.objectMask))
             {
                 if (info.collider && info.collider.TryGetComponent<IPushable>(out var pushable))

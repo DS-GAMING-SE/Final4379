@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 namespace WeightlessWayfare
@@ -32,13 +33,16 @@ namespace WeightlessWayfare
         private AudioClip soundOnClosed;
         [SerializeField]
         private float soundOnClosedVolume = 1f;
+        [SerializeField]
+        private GameObject[] setActiveWhenOn;
 
         public void SetDoorOpened(bool newOpen)
         {
             if (newOpen == open) return;
 
             open = newOpen;
-            door.SetActive(!open);
+            var tween = door.transform.DOScaleY(0f, 0.3f);
+            if (!newOpen) tween.From();
             if (open)
             {
                 if (soundOnOpened) SoundEffectManager.PlaySound(soundOnOpened, soundOnOpenedVolume);
@@ -54,6 +58,13 @@ namespace WeightlessWayfare
             foreach (var light in lights)
             {
                 light.color = open ? lightOnColor : lightOffColor;
+            }
+            if (setActiveWhenOn != null)
+            {
+                foreach (var item in setActiveWhenOn)
+                {
+                    item.SetActive(newOpen);
+                }
             }
         }
     }

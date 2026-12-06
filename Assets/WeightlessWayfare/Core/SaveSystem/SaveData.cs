@@ -7,6 +7,6 @@ namespace WeightlessWayfare
     [Serializable]
     public class SaveData
     {
-        public Dictionary<string, int> levelToStars;
+        public Dictionary<string, int> levelToStars = new Dictionary<string, int>();
     }
 }

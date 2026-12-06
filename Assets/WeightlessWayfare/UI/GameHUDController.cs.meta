@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: 8e76da4a57d05c14db1d39d26ee6d7fb
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - gameController: {instanceID: 0}
+  - buttonPressSound: {fileID: 8300000, guid: c5d12d8e84daf544f8e3868c633bda0d, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -53,10 +53,12 @@ namespace WeightlessWayfare
                 }
             }
             stateMachine.SetNextState(winState);
+            onWin?.Invoke();
         }
         public void Lose()
         {
             stateMachine.SetNextState(loseState);
+            onLose?.Invoke();
         }
         public void PlayerAction()
         {

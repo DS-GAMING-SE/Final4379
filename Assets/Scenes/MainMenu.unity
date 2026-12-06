@@ -189,7 +189,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoToSceneOnTouch
   inputHandler: {fileID: 1496738205}
-  sceneName: SampleScene
+  sceneName: LevelSelect
 --- !u!114 &44404812
 MonoBehaviour:
   m_ObjectHideFlags: 0

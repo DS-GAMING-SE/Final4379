@@ -1,0 +1,16 @@
+:root {
+}
+
+.button_click:active {
+    transition-property: all;
+    transition-timing-function: ease-in-circ;
+    transition-duration: 0.2s;
+    scale: 0.7 0.7 0.7;
+}
+
+.fade_in_enable:enabled {
+    transition-property: opacity;
+    transition-duration: 0.5s;
+    transition-timing-function: ease-in-sine;
+    opacity: 1;
+}

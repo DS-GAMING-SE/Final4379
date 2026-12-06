@@ -23,7 +23,7 @@ namespace WeightlessWayfare
         { 
             get 
             { 
-                return SaveManager.instance.activeSaveData.levelToStars.GetValueOrDefault(string.Format(saveStarsKeyFormat, cachedName)); 
+                return SaveManager.instance && SaveManager.instance.activeSaveData != null && SaveManager.instance.activeSaveData.levelToStars != null ? SaveManager.instance.activeSaveData.levelToStars.GetValueOrDefault(string.Format(saveStarsKeyFormat, cachedName)) : 0; 
             }
             set 
             {
