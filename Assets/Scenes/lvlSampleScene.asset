@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: lvlSampleScene
   m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.LevelDef
   sceneName: SampleScene
-  threeStarMaxActions: 0
-  twoStarMaxActions: 0
+  threeStarMaxActions: 5
+  twoStarMaxActions: 3
   sceneAsset: {fileID: 102900000, guid: 99c9720ab356a0642a771bea13969a05, type: 3}

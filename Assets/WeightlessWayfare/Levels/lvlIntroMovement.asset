@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5b1d89013e3ba44dad3065693256c19, type: 3}
+  m_Name: lvlIntroMovement
+  m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.LevelDef
+  sceneName: IntroMovement
+  threeStarMaxActions: 3
+  twoStarMaxActions: 5
+  sceneAsset: {fileID: 102900000, guid: 1f315c8f3a033374892aa1980e9e437f, type: 3}

@@ -21,7 +21,8 @@ namespace WeightlessWayfare
         }
         private void GoToScene(Vector2 position)
         {
-            SceneManager.LoadScene(sceneName);
+            inputHandler.TouchStarted -= GoToScene;
+            SwipeTransition.SwipeTransitionToScene(sceneName);
         }
     }
 }

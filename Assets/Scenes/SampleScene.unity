@@ -427,6 +427,7 @@ MonoBehaviour:
   goToSceneOnTouch: {fileID: 165486060}
   buttonPressSound: {fileID: 8300000, guid: c5d12d8e84daf544f8e3868c633bda0d, type: 3}
   exitSceneName: LevelSelect
+  starSound: {fileID: 8300000, guid: 6f39387033d11194fb84906a5c15d375, type: 3}
 --- !u!114 &165486060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2251,6 +2252,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8988982812223405736, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
+      propertyPath: levelDef
+      value: 
+      objectReference: {fileID: 11400000, guid: 930fde9be1cdd3f4cb57ff4d8e53c451, type: 2}
+    - target: {fileID: 8988982812223405736, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
       propertyPath: onWin.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -2260,7 +2265,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8988982812223405736, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
       propertyPath: onWin.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8988982812223405736, guid: 00888045b0bbd8640a69fdf46fb24ab6, type: 3}
       propertyPath: onWin.m_PersistentCalls.m_Calls.Array.data[0].m_Target

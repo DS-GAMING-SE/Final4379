@@ -1,4 +1,5 @@
 using System;
+using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -47,7 +48,7 @@ namespace WeightlessWayfare
         }
         private void PressLevelButton(ClickEvent clickEvent, int index)
         {
-            levels[index].LoadScene();
+            SwipeTransition.SwipeTransitionToScene(levels[index].sceneName);
             if (buttonPressSound) SoundEffectManager.PlaySound(buttonPressSound, 1f, true);
         }
         private void ResetSaveButton(ClickEvent clickEvent)
@@ -62,7 +63,7 @@ namespace WeightlessWayfare
             {
                 for (int j = 1; j <= 3; j++)
                 {
-                    buttonRoots[i].Q($"Star{j}").style.display = levels[i].stars >= j ? DisplayStyle.Flex : DisplayStyle.None;
+                    buttonRoots[i].Q($"Star{j}").style.visibility = levels[i].stars >= j ? Visibility.Visible : Visibility.Hidden;
                 }
             }
         }

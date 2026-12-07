@@ -19,7 +19,7 @@ namespace WeightlessWayfare
         [SerializeField, SerializableType.RequiredType(typeof(EntityState), "WeightlessWayfare.EntityStates.GameController")]
         private SerializableType loseState;
         [Header("Events")]
-        public UnityEvent onWin;
+        public UnityEvent<int> onWin;
         public UnityEvent onLose;
         [NonSerialized]
         public int playerActionCount;
@@ -39,21 +39,24 @@ namespace WeightlessWayfare
         {
             if (levelDef)
             {
-                if (playerActionCount < levelDef.threeStarMaxActions)
+                int stars = 1;
+                if (playerActionCount <= levelDef.threeStarMaxActions)
                 {
-                    levelDef.stars = Math.Max(levelDef.stars, 3);
+                    stars = Math.Max(levelDef.stars, 3);
                 }
-                else if (playerActionCount < levelDef.twoStarMaxActions)
+                else if (playerActionCount <= levelDef.twoStarMaxActions)
                 {
-                    levelDef.stars = Math.Max(levelDef.stars, 2);
+                    stars = Math.Max(levelDef.stars, 2);
                 }
                 else
                 {
-                    levelDef.stars = Math.Max(levelDef.stars, 1);
+                    stars = Math.Max(levelDef.stars, 1);
                 }
+                levelDef.stars = stars;
+                onWin?.Invoke(stars);
             }
             stateMachine.SetNextState(winState);
-            onWin?.Invoke();
+            onWin?.Invoke(levelDef.stars);
         }
         public void Lose()
         {

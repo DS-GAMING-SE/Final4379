@@ -8,7 +8,9 @@ using UnityEngine;
 namespace DSGameUtils
 {
     [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property, AllowMultiple = false, Inherited = true)]
+#if UNITY_EDITOR
     [InitializeOnLoad]
+#endif
     public class AutoFillSerializedComponent : Attribute
     {
         public bool getInChildren;

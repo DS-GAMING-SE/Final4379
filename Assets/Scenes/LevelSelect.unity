@@ -205,12 +205,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeightlessWayfare.LevelSelectMenuController
   levels:
-  - {fileID: 11400000, guid: 930fde9be1cdd3f4cb57ff4d8e53c451, type: 2}
-  - {fileID: 11400000, guid: 930fde9be1cdd3f4cb57ff4d8e53c451, type: 2}
-  - {fileID: 11400000, guid: 930fde9be1cdd3f4cb57ff4d8e53c451, type: 2}
-  - {fileID: 11400000, guid: 930fde9be1cdd3f4cb57ff4d8e53c451, type: 2}
-  - {fileID: 11400000, guid: 930fde9be1cdd3f4cb57ff4d8e53c451, type: 2}
-  - {fileID: 11400000, guid: 930fde9be1cdd3f4cb57ff4d8e53c451, type: 2}
+  - {fileID: 11400000, guid: 4cc0f28731da5f247a82e7b3e0c736f0, type: 2}
+  - {fileID: 11400000, guid: 5f6e4af0d85f1524a9e3f945f9060cc3, type: 2}
+  - {fileID: 11400000, guid: 513b38a9d1bfe054a8e4b7835af325b5, type: 2}
+  - {fileID: 11400000, guid: fd135056c0154044a81995188bafa2be, type: 2}
+  - {fileID: 11400000, guid: 607fa15fb764e3242a9ae73d9202d0f9, type: 2}
+  - {fileID: 11400000, guid: 19ff2c01be77b664ca4edd5e3a3d780e, type: 2}
   buttonPressSound: {fileID: 8300000, guid: c5d12d8e84daf544f8e3868c633bda0d, type: 3}
 --- !u!1 &637276333
 GameObject:
